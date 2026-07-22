@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #eaf1f7 !important;
+}
+
+/* Mengunci tinggi box luar peta agar naik ke atas dan tidak memicu scrollbar browser */
+.w-full.h-\[360px\] {
+  height: 360px !important;
+}
+
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+  background-color: #ffffff !important;
+}
+
+/* Efek Kaca iOS Gelap */
+.leaflet-popup-content-wrapper {
+  background: rgba(30, 41, 59, 0.8) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2) !important;
+}
+
+.leaflet-popup-tip {
+  background: rgba(30, 41, 59, 0.8) !important;
+}
+
+/* Menghapus background putih, border, dan shadow bawaan tooltip Leaflet */
+.leaflet-tooltip {
+  background-color: transparent !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  /* Desain teks nama daerah agar lebih bersih dan profesional */
+  color: #1e293b !important;
+  /* Warna teks abu-abu gelap pekat */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  /* Dibuat tebal agar terbaca jelas */
+  pointer-events: none !important;
+  /* Supaya teks tidak menghalangi interaksi peta */
+
+  /* Efek kontras outline putih di belakang teks agar tetap terbaca di area gelap/terang */
+  text-shadow:
+    1px 1px 0px #ffffff,
+    -1px -1px 0px #ffffff,
+    1px -1px 0px #ffffff,
+    -1px 1px 0px #ffffff;
+}
+
+/* Menghilangkan sisa tanda panah kecil bawaan kotak tooltip */
+.leaflet-tooltip-left::before,
+.leaflet-tooltip-right::before,
+.leaflet-tooltip-top::before,
+.leaflet-tooltip-bottom::before {
+  border: none !important;
+  display: none !important;
+}
